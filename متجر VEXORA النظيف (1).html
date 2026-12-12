@@ -1229,6 +1229,24 @@ $('search').oninput = render;
 $('category').onchange = render;
 $('year').textContent = new Date().getFullYear();
 applyLanguage();
+  (function () {
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;bottom:14px;left:14px;z-index:9999;background:#111;color:#fff;padding:8px 14px;border-radius:10px;font-family:sans-serif;font-size:13px;border:1px solid #333;';
+  box.innerHTML = 'الزوار: <strong id="vexoraLiveVisitors">...</strong>';
+  document.body.appendChild(box);
+
+  fetch('https://api.counterapi.dev/v1/vexora_momad70mm_store/visits/up')
+    .then(r => r.json())
+    .then(d => {
+      const el = document.getElementById('vexoraLiveVisitors');
+      if (el && typeof d.count === 'number') el.textContent = d.count;
+    })
+    .catch(() => {
+      const el = document.getElementById('vexoraLiveVisitors');
+      if (el) el.textContent = 'متاح';
+    });
+})();
+  
 </script>
 </body>
 </html>
